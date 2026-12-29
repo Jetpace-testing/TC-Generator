@@ -1,0 +1,104 @@
+{#
+  Nextech "TEST & CALIBRATION REPORT" layout, one page per serial number.
+  Fields it prints: product, calDate, page, reportNo, dueDate, nomenclature, manufacturer,
+  model, orderNo, testedBy (plus the serial number).
+  Tables it prints, by "role": equipment, accuracy (one or more), checks.
+#}
+{% import "_macros.njk" as m %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Test &amp; calibration report</title>
+<style>
+{% include "_base.css" %}
+body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10pt; }
+.nx { width: 100%; }
+.nx th, .nx td { border: 0.25mm solid #000; padding: 0.6mm 1.5mm; text-align: center; vertical-align: middle; }
+.nx th { font-weight: bold; }
+.hdr .big { font-size: 14pt; padding: 1mm; }
+.sec { font-weight: bold; font-size: 10.5pt; margin: 6mm 0 1mm; }
+.acc-grid { display: grid; gap: 4mm; align-items: start; }
+.acc-grid.n1 { grid-template-columns: 45%; }
+.acc-grid.n2 { grid-template-columns: 1fr 1fr; }
+.acc-grid.n3 { grid-template-columns: 1.35fr 1fr 1fr; }
+.acc-head { font-weight: bold; font-size: 10pt; margin-bottom: .6mm; }
+.acc-perm { font-style: italic; font-size: 8.5pt; margin-bottom: 3mm; }
+.acc-grid.n3 .acc-sub .acc-head { font-size: 9pt; }
+.data { width: 100%; }
+.data th, .data td { border: 0.25mm solid #000; padding: 0.4mm 1mm; text-align: center; vertical-align: middle; }
+.data th { background: #d9d9d9; font-weight: bold; }
+.acc-grid.n3 .acc-sub .data th { font-size: 7.5pt; }
+.acc-grid.n3 .acc-sub .data td { font-size: 8.5pt; }
+.checks { width: 55%; margin-top: 8mm; }
+.checks td { border: 0.25mm solid #000; padding: 0.8mm 1.5mm; }
+.checks .name { font-weight: bold; width: 42%; white-space: nowrap; }
+.checks .res { font-weight: bold; text-align: center; width: 15%; }
+.sign { width: 55%; margin-top: 5mm; }
+.sign th, .sign td { border: 0.25mm solid #000; padding: 0.8mm 1.5mm; }
+.sign th { background: #d9d9d9; text-align: center; width: 50%; }
+.sign .val { text-align: center; font-weight: bold; }
+.sign .sigcell { height: 17mm; text-align: center; vertical-align: middle; }
+.sign .sigcell img { max-height: 15mm; max-width: 45mm; }
+</style>
+</head>
+<body>
+{% for p in doc.pages %}
+{% set s = p.scope %}
+<section class="page">
+  {{ m.letterhead(lh) }}
+  <div class="content" style="{{ m.contentBox(page) }}">
+    <table class="nx hdr">
+      <tr><th colspan="5" class="big">TEST &amp; CALIBRATION REPORT</th></tr>
+      <tr><th>PRODUCT</th><th>CALIBRATION DATE</th><th>PAGE</th><th>REPORT NO.</th><th>CALIBRATION DUE DATE</th></tr>
+      <tr><td><b>{{ s.product }}</b></td><td>{{ s.calDate }}</td><td>{{ s.page }}</td><td>{{ s.reportNo }}</td><td>{{ s.dueDate }}</td></tr>
+    </table>
+
+    <div class="sec">Item details</div>
+    <table class="nx">
+      <tr><th style="width:26%">Nomenclature</th><th style="width:34%">Manufacturer</th><th style="width:17%">Model</th><td>{{ s.model }}</td></tr>
+      <tr><td rowspan="2">{{ s.nomenclature }}</td><td rowspan="2">{{ s.manufacturer }}</td><th>Sr. No.</th><td>{{ s.serial }}</td></tr>
+      <tr><th>Order number</th><td>{{ s.orderNo }}</td></tr>
+    </table>
+
+    {% for tb in p.byRole.equipment %}
+      <div class="sec">Details of test equipment used</div>
+      {{ m.dataTable(tb, 'equip') }}
+    {% endfor %}
+
+    {% set acc = p.byRole.accuracy or [] %}
+    {% if acc.length %}
+      <div class="sec">1. Accuracy test</div>
+      <div class="acc-grid n{{ 3 if acc.length > 3 else acc.length }}">
+        {% for tb in acc %}
+        <div class="{% if not loop.first %}acc-sub{% endif %}">
+          <div class="acc-head">1A{{ loop.index }}.&nbsp; {{ tb.heading }}</div>
+          {% if tb.permissible %}<div class="acc-perm">Permissible error:&nbsp; {{ tb.permissible }}</div>{% endif %}
+          {{ m.dataTable(tb) }}
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% for tb in p.byRole.checks %}
+      <table class="checks">
+        {% for row in tb.rows %}
+        <tr>
+          <td class="name">{{ loop.index + (1 if acc.length else 0) }}.&nbsp;&nbsp; {{ row.raw.name }}</td>
+          <td>{{ row.raw.detail }}</td>
+          <td class="res">{{ row.raw.result }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% endfor %}
+
+    <table class="sign">
+      <tr><th>TESTED BY</th><th>ENGINEER</th></tr>
+      <tr><td>Name</td><td class="val">{{ s.testedBy }}</td></tr>
+      <tr><td>Signature</td><td class="sigcell">{% if lh.signature %}<img src="{{ lh.signature }}" alt="">{% endif %}</td></tr>
+    </table>
+  </div>
+</section>
+{% endfor %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - TC Generator</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-page">
+<form class="login card" id="login" autocomplete="on">
+  <h1>TC Generator</h1>
+  <p id="intro" class="hint"></p>
+  <div class="field">
+    <label for="name">User name</label>
+    <input id="name" name="username" autocomplete="username" autofocus required>
+  </div>
+  <div class="field">
+    <label for="password" id="password-label">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <div class="field" id="confirm-field" hidden>
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" type="password" autocomplete="new-password">
+  </div>
+  <p id="error" class="err" role="alert"></p>
+  <button class="primary" id="submit" type="submit">Sign in</button>
+</form>
+<script type="module" src="/login.js"></script>
+</body>
+</html>

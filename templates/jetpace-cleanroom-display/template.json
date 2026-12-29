@@ -1,0 +1,802 @@
+{
+  "name": "Cleanroom Display",
+  "family": "Jetpace",
+  "layout": "jetpace",
+  "pageMode": "perUnit",
+  "compact": true,
+  "dateFormat": "DD/MM/YYYY",
+  "fileName": "{customer} - Cleanroom display TC - {quantity} - {date}",
+  "letterhead": {
+    "dir": "jetpace",
+    "header": "header.png",
+    "footer": "footer.png",
+    "stamp": "stamp.png",
+    "headerHeight": "29.6mm",
+    "footerHeight": "13mm"
+  },
+  "page": {
+    "top": "40mm",
+    "bottom": "20mm",
+    "left": "15mm",
+    "right": "15mm"
+  },
+  "serials": {
+    "prefix": "CD251229",
+    "start": "01",
+    "count": 1
+  },
+  "uuc": {
+    "on": true,
+    "output": "RS485, BUZZER"
+  },
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Display type",
+      "type": "select",
+      "default": "3",
+      "group": "Display",
+      "options": [
+        {
+          "value": "3",
+          "label": "3 display: Temperature, RH and DP"
+        },
+        {
+          "value": "2",
+          "label": "2 display: Temperature and RH"
+        },
+        {
+          "value": "1dp",
+          "label": "1 display: DP"
+        },
+        {
+          "value": "1t",
+          "label": "1 display: Temperature"
+        }
+      ]
+    },
+    {
+      "key": "customer",
+      "label": "Customer name",
+      "group": "Customer",
+      "required": true
+    },
+    {
+      "key": "date",
+      "label": "Calibration date",
+      "type": "date",
+      "default": "today",
+      "group": "Customer"
+    },
+    {
+      "key": "instrumentName",
+      "label": "Instrument name",
+      "default": "Cleanroom Display",
+      "group": "Instrument"
+    },
+    {
+      "key": "model",
+      "label": "Model No.",
+      "default": "iCRD-230-DRT",
+      "group": "Instrument"
+    },
+    {
+      "key": "make",
+      "label": "Make",
+      "default": "JETPACE TEST & MEASUREMENT INC.",
+      "group": "Instrument"
+    },
+    {
+      "key": "accuracy",
+      "label": "Sp. accuracy",
+      "default": "0.5% FS",
+      "group": "Instrument"
+    },
+    {
+      "key": "comm",
+      "label": "Comm",
+      "default": "RS485",
+      "group": "Instrument"
+    },
+    {
+      "key": "tLo",
+      "label": "Temperature range from (°C)",
+      "type": "number",
+      "default": "0",
+      "group": "Temperature",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      }
+    },
+    {
+      "key": "tHi",
+      "label": "Temperature range to (°C)",
+      "type": "number",
+      "default": "70",
+      "group": "Temperature",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      }
+    },
+    {
+      "key": "tTol",
+      "label": "Temperature expanded uncertainty (± °C)",
+      "type": "number",
+      "default": "0.2",
+      "group": "Temperature",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      }
+    },
+    {
+      "key": "rhLo",
+      "label": "RH range from (%)",
+      "type": "number",
+      "default": "0",
+      "group": "Relative humidity",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "rhHi",
+      "label": "RH range to (%)",
+      "type": "number",
+      "default": "100",
+      "group": "Relative humidity",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "rhTol",
+      "label": "RH expanded uncertainty (±)",
+      "type": "number",
+      "default": "2",
+      "group": "Relative humidity",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2"
+        ]
+      }
+    },
+    {
+      "key": "dpUnit",
+      "label": "DP unit",
+      "type": "select",
+      "default": "Pa",
+      "group": "Differential pressure",
+      "options": [
+        {
+          "value": "Pa",
+          "label": "Pascal (Pa)"
+        },
+        {
+          "value": "mmWC",
+          "label": "mmWC"
+        }
+      ],
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "dpLo",
+      "label": "DP range from",
+      "type": "number",
+      "default": "0",
+      "group": "Differential pressure",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "dpHi",
+      "label": "DP range to",
+      "type": "number",
+      "default": "250",
+      "group": "Differential pressure",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "dpTol",
+      "label": "DP permissible error (±, in the DP unit; used for the OK check)",
+      "type": "number",
+      "default": "1",
+      "group": "Differential pressure",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "dpUnc",
+      "label": "DP expanded uncertainty (± % FS, printed)",
+      "type": "number",
+      "default": "1",
+      "group": "Differential pressure",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "ambientTemp",
+      "label": "Ambient temperature",
+      "default": "28 ± 0.2°C",
+      "group": "Test conditions"
+    },
+    {
+      "key": "ambientRh",
+      "label": "Relative humidity",
+      "default": "39 ± 2%",
+      "group": "Test conditions"
+    },
+    {
+      "key": "thType",
+      "label": "Temp/RH standard: device type",
+      "default": "HL-1D",
+      "group": "Reference standards",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      }
+    },
+    {
+      "key": "thSerial",
+      "label": "Temp/RH standard: serial no.",
+      "default": "A23020728",
+      "group": "Reference standards",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      }
+    },
+    {
+      "key": "thMake",
+      "label": "Temp/RH standard: make",
+      "default": "Rotronic",
+      "group": "Reference standards",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      }
+    },
+    {
+      "key": "dpName",
+      "label": "DP standard: device name",
+      "default": "Testo 510",
+      "group": "Reference standards",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "dpModel",
+      "label": "DP standard: model no.",
+      "default": "062022001",
+      "group": "Reference standards",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "dpMake",
+      "label": "DP standard: make",
+      "default": "Testo",
+      "group": "Reference standards",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "key": "approvedBy",
+      "label": "Approved by",
+      "default": "Purvik Patel",
+      "group": "Sign-off"
+    },
+    {
+      "key": "checkedBy",
+      "label": "Checked by",
+      "default": "Jugal Patel",
+      "group": "Sign-off"
+    }
+  ],
+  "computed": [
+    {
+      "key": "dpU",
+      "if": {
+        "field": "variant",
+        "in": [
+          "1dp"
+        ]
+      },
+      "then": "{dpUnit|Pa}",
+      "else": "Pa"
+    },
+    {
+      "key": "rangeText",
+      "lines": [
+        {
+          "text": "Temp - {tLo}-{tHi}°C",
+          "showIf": {
+            "field": "variant",
+            "in": [
+              "3",
+              "2",
+              "1t"
+            ]
+          }
+        },
+        {
+          "text": "RH - {rhLo}-{rhHi}%",
+          "showIf": {
+            "field": "variant",
+            "in": [
+              "3",
+              "2"
+            ]
+          }
+        },
+        {
+          "text": "DP - {dpLo}-{dpHi}{dpU}",
+          "showIf": {
+            "field": "variant",
+            "in": [
+              "3",
+              "1dp"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "thName",
+      "sep": " & ",
+      "lines": [
+        {
+          "text": "TEMPERATURE",
+          "showIf": {
+            "field": "variant",
+            "in": [
+              "3",
+              "2",
+              "1t"
+            ]
+          }
+        },
+        {
+          "text": "HUMIDITY",
+          "showIf": {
+            "field": "variant",
+            "in": [
+              "3",
+              "2"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "text": "TEST CERTIFICATE OF {instrumentName}"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "serial",
+            "label": "Serial No."
+          },
+          {
+            "key": "ambientTemp",
+            "label": "Ambient Temperature"
+          }
+        ],
+        [
+          {
+            "key": "model",
+            "label": "Model No."
+          },
+          {
+            "key": "ambientRh",
+            "label": "Relative Humidity"
+          }
+        ],
+        [
+          {
+            "key": "accuracy",
+            "label": "Sp. Accuracy"
+          },
+          {
+            "key": "comm",
+            "label": "Comm"
+          }
+        ],
+        [
+          {
+            "key": "make",
+            "label": "Make"
+          },
+          {
+            "key": "rangeText",
+            "label": "Range"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "{thName} REFERENCE STANDARD USED",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      }
+    },
+    {
+      "type": "grid",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      },
+      "rows": [
+        [
+          {
+            "key": "thType",
+            "label": "Device type"
+          },
+          null
+        ],
+        [
+          {
+            "key": "thSerial",
+            "label": "Serial No."
+          },
+          null
+        ],
+        [
+          {
+            "key": "thMake",
+            "label": "Make"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "table": "th"
+    },
+    {
+      "type": "heading",
+      "text": "DIFFERENTIAL PRESSURE REFERENCE STANDARD USED",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      }
+    },
+    {
+      "type": "grid",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      },
+      "rows": [
+        [
+          {
+            "key": "dpName",
+            "label": "Device Name"
+          },
+          null
+        ],
+        [
+          {
+            "key": "dpModel",
+            "label": "Model No."
+          },
+          null
+        ],
+        [
+          {
+            "key": "dpMake",
+            "label": "Make"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "table": "dp"
+    },
+    {
+      "type": "signoff",
+      "rows": [
+        [
+          {
+            "key": "customer",
+            "label": "Customer name"
+          },
+          {
+            "key": "approvedBy",
+            "label": "Approved by"
+          }
+        ],
+        [
+          {
+            "key": "date",
+            "label": "Calibration Date"
+          },
+          {
+            "key": "checkedBy",
+            "label": "Checked by"
+          }
+        ]
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "key": "th",
+      "role": "results",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "2",
+          "1t"
+        ]
+      },
+      "title": "Temperature and humidity reference",
+      "caption": "Test Result",
+      "pointLabel": "{param}",
+      "fixedPoints": true,
+      "values": [
+        {
+          "key": "param",
+          "source": "point",
+          "hidden": true
+        },
+        {
+          "key": "unit",
+          "source": "point",
+          "hidden": true
+        },
+        {
+          "key": "tol",
+          "source": "point",
+          "hidden": true
+        },
+        {
+          "key": "tolText",
+          "source": "point",
+          "hidden": true
+        },
+        {
+          "key": "ref",
+          "label": "Reference reading",
+          "source": "point"
+        },
+        {
+          "key": "diff",
+          "label": "Difference ({unit})",
+          "source": "unit",
+          "limit": "tol"
+        },
+        {
+          "key": "dev",
+          "source": "calc",
+          "expr": "ref + diff"
+        }
+      ],
+      "points": [
+        {
+          "param": "Temperature",
+          "unit": "°C",
+          "tol": "{tTol}",
+          "showIf": {
+            "field": "variant",
+            "in": [
+              "3",
+              "2",
+              "1t"
+            ]
+          },
+          "tolText": "{tTol} °C"
+        },
+        {
+          "param": "Humidity",
+          "unit": "%RH",
+          "tol": "{rhTol}",
+          "showIf": {
+            "field": "variant",
+            "in": [
+              "3",
+              "2"
+            ]
+          },
+          "tolText": "{rhTol}%"
+        }
+      ],
+      "columns": [
+        {
+          "label": "",
+          "show": "{param}"
+        },
+        {
+          "label": "Device (Output)",
+          "show": "{dev}{unit}"
+        },
+        {
+          "label": "Reference",
+          "show": "{ref}{unit}"
+        },
+        {
+          "label": "Difference",
+          "show": "{diff}{unit}"
+        },
+        {
+          "label": "Expanded Uncertainty",
+          "show": "± {tolText}"
+        }
+      ]
+    },
+    {
+      "key": "dp",
+      "role": "results",
+      "showIf": {
+        "field": "variant",
+        "in": [
+          "3",
+          "1dp"
+        ]
+      },
+      "title": "Differential pressure points",
+      "caption": "Test Result",
+      "pointLabel": "{ref} {dpU}",
+      "pointsFromRange": {
+        "value": "ref",
+        "lo": "dpLo",
+        "hi": "dpHi",
+        "count": 3
+      },
+      "values": [
+        {
+          "key": "ref",
+          "label": "Reference ({dpU})",
+          "source": "point"
+        },
+        {
+          "key": "diff",
+          "label": "Difference ({dpU})",
+          "source": "unit",
+          "limit": "dpTol"
+        },
+        {
+          "key": "dev",
+          "source": "calc",
+          "expr": "ref + diff"
+        }
+      ],
+      "points": [
+        {
+          "ref": "0"
+        },
+        {
+          "ref": "125"
+        },
+        {
+          "ref": "250"
+        }
+      ],
+      "columns": [
+        {
+          "label": "",
+          "show": "{dpU} ({dpLo}-{dpHi})",
+          "merge": true
+        },
+        {
+          "label": "Device (Output)",
+          "show": "{dev}"
+        },
+        {
+          "label": "Reference",
+          "show": "{ref}"
+        },
+        {
+          "label": "Difference",
+          "show": "{diff}"
+        },
+        {
+          "label": "Expanded Uncertainty",
+          "show": "± {dpUnc}% FS"
+        }
+      ]
+    }
+  ]
+}

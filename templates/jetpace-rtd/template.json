@@ -1,0 +1,266 @@
+{
+  "name": "RTD Temperature Sensor (one certificate per batch)",
+  "family": "Jetpace",
+  "layout": "jetpace",
+  "pageMode": "batch",
+  "dateFormat": "DD/MM/YYYY",
+  "fileName": "{customer} - {model} TC - {quantity} - {date}",
+  "letterhead": {
+    "dir": "jetpace",
+    "header": "header.png",
+    "footer": "footer.png",
+    "headerHeight": "29.6mm",
+    "footerHeight": "13mm",
+    "stamp": "stamp.png"
+  },
+  "page": {
+    "top": "42mm",
+    "bottom": "20mm",
+    "left": "15mm",
+    "right": "15mm"
+  },
+  "serials": {
+    "prefix": "iRTDX260610",
+    "start": "01",
+    "count": 3
+  },
+  "fields": [
+    {
+      "key": "customer",
+      "label": "Customer name",
+      "group": "Customer",
+      "required": true
+    },
+    {
+      "key": "date",
+      "label": "Date",
+      "type": "date",
+      "default": "today",
+      "group": "Customer"
+    },
+    {
+      "key": "model",
+      "label": "Model No.",
+      "default": "iRTD-310X",
+      "group": "Instrument"
+    },
+    {
+      "key": "make",
+      "label": "Make",
+      "default": "JETPACE TEST & MEASUREMENT INC.",
+      "group": "Instrument"
+    },
+    {
+      "key": "output",
+      "label": "Output",
+      "default": "RS485",
+      "group": "Instrument"
+    },
+    {
+      "key": "rangeLo",
+      "label": "Range from",
+      "type": "number",
+      "default": "0",
+      "group": "Instrument"
+    },
+    {
+      "key": "rangeHi",
+      "label": "Range to",
+      "type": "number",
+      "default": "100",
+      "group": "Instrument"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "default": "°C",
+      "group": "Instrument"
+    },
+    {
+      "key": "acc",
+      "label": "Accuracy (± °C)",
+      "type": "number",
+      "default": "0.5",
+      "group": "Instrument"
+    },
+    {
+      "key": "ambientTemp",
+      "label": "Ambient temperature",
+      "default": "28 ± 0.2°C",
+      "group": "Test conditions"
+    },
+    {
+      "key": "ambientRh",
+      "label": "Relative humidity",
+      "default": "50 ± 2%",
+      "group": "Test conditions"
+    },
+    {
+      "key": "stdMake",
+      "label": "Standard: make",
+      "default": "Gipitronix Pvt. Ltd.",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "stdModel",
+      "label": "Standard: model",
+      "default": "18591",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "stdSerial",
+      "label": "Standard: serial no.",
+      "default": "1826472",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "approvedBy",
+      "label": "Approved by",
+      "default": "Purvik Patel",
+      "group": "Sign-off"
+    },
+    {
+      "key": "checkedBy",
+      "label": "Checked by",
+      "default": "Jugal Patel",
+      "group": "Sign-off"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "text": "TEST CERTIFICATE"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "model",
+            "label": "Model No."
+          },
+          {
+            "key": "ambientTemp",
+            "label": "Ambient Temperature"
+          }
+        ],
+        [
+          {
+            "key": "serialRange",
+            "label": "Serial No."
+          },
+          {
+            "key": "ambientRh",
+            "label": "Relative Humidity"
+          }
+        ],
+        [
+          {
+            "label": "Sp. Accuracy",
+            "text": "{acc}{unit} FS"
+          },
+          {
+            "key": "output",
+            "label": "Output"
+          }
+        ],
+        [
+          {
+            "key": "make",
+            "label": "Make"
+          },
+          {
+            "label": "Range",
+            "text": "{rangeLo} - {rangeHi} {unit}"
+          }
+        ],
+        [
+          {
+            "key": "quantity",
+            "label": "Quantity"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "table": "results"
+    },
+    {
+      "type": "heading",
+      "text": "CALIBRATION STANDARD USED"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "stdMake",
+            "label": "Make"
+          },
+          {
+            "key": "stdSerial",
+            "label": "Sr. No."
+          }
+        ],
+        [
+          {
+            "key": "stdModel",
+            "label": "Model"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "type": "signoff",
+      "rows": [
+        [
+          {
+            "key": "customer",
+            "label": "Customer name"
+          },
+          {
+            "key": "approvedBy",
+            "label": "Approved by"
+          }
+        ],
+        [
+          {
+            "key": "date",
+            "label": "Date"
+          },
+          {
+            "key": "checkedBy",
+            "label": "Checked by"
+          }
+        ]
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "key": "results",
+      "role": "results",
+      "fixedPoints": true,
+      "points": [
+        {}
+      ],
+      "columns": [
+        {
+          "label": "Sr. No.",
+          "show": "{serialRangeStacked}"
+        },
+        {
+          "label": "Applied Temperature",
+          "show": "{rangeLo} - {rangeHi} {unit}"
+        },
+        {
+          "label": "Reading Error",
+          "show": "± {acc} {unit}"
+        }
+      ]
+    }
+  ]
+}

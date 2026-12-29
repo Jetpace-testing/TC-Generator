@@ -1,0 +1,31 @@
+{# Letterhead images; when the letterhead is switched off the space stays blank for pre-printed paper. #}
+{% macro letterhead(lh) %}
+  {% if lh.header %}<img class="lh-header" src="{{ lh.header }}" alt=""{% if lh.headerHeight %} style="height:{{ lh.headerHeight }}"{% endif %}>{% endif %}
+  {% if lh.footer %}<img class="lh-footer" src="{{ lh.footer }}" alt=""{% if lh.footerHeight %} style="height:{{ lh.footerHeight }}"{% endif %}>{% endif %}
+{% endmacro %}
+
+{% macro contentBox(page) -%}
+top:{{ page.top or '20mm' }};bottom:{{ page.bottom or '15mm' }};left:{{ page.left or '15mm' }};right:{{ page.right or '15mm' }}
+{%- endmacro %}
+
+{# A table built by lib/certificate.js: optional caption and RANGE rows, one or two header rows, body rows. #}
+{% macro dataTable(tb, cls='') %}
+<table class="data {{ cls }}">
+  <thead>
+    {% if tb.caption %}<tr><th class="caption" colspan="{{ tb.columnCount }}">{{ tb.caption }}</th></tr>{% endif %}
+    {% if tb.range %}<tr><th class="range" colspan="{{ tb.columnCount }}">RANGE:&nbsp; {{ tb.range }}</th></tr>{% endif %}
+    {% for hr in tb.headerRows %}
+    <tr>
+      {% for h in hr %}<th colspan="{{ h.colspan }}" rowspan="{{ h.rowspan }}"{% if h.width %} style="width:{{ h.width }}"{% endif %}>{{ h.label | nl2br }}</th>{% endfor %}
+    </tr>
+    {% endfor %}
+  </thead>
+  <tbody>
+    {% for row in tb.rows %}
+    <tr>
+      {% for c in row.cells %}{% if not c.skip %}<td rowspan="{{ c.rowspan }}" class="{{ c.align or 'c' }}">{{ c.text | nl2br }}</td>{% endif %}{% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}

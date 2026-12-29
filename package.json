@@ -1,0 +1,19 @@
+{
+  "name": "jetpace-tc-generator",
+  "version": "1.0.0",
+  "description": "Generate test certificates (PDF) for customers from product templates",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "cert": "node make-cert.js",
+    "browser": "npx --yes @puppeteer/browsers install chrome@stable --path browsers",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "express": "^5.1.0",
+    "nunjucks": "^3.2.4",
+    "puppeteer-core": "^24.10.0"
+  }
+}

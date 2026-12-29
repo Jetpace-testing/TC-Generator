@@ -1,0 +1,343 @@
+{
+  "name": "Jumbo Display (iJD-920)",
+  "family": "Jetpace",
+  "layout": "jetpace",
+  "pageMode": "perUnit",
+  "dateFormat": "DD/MM/YYYY",
+  "fileName": "{customer} - Jumbo display TC - {quantity} - {date}",
+  "letterhead": {
+    "dir": "jetpace",
+    "header": "header.png",
+    "footer": "footer.png",
+    "stamp": "stamp.png",
+    "headerHeight": "29.6mm",
+    "footerHeight": "13mm"
+  },
+  "page": {
+    "top": "42mm",
+    "bottom": "20mm",
+    "left": "15mm",
+    "right": "15mm"
+  },
+  "serials": {
+    "prefix": "iJD000",
+    "start": "5",
+    "count": 1
+  },
+  "fields": [
+    {
+      "key": "customer",
+      "label": "Customer name",
+      "group": "Customer",
+      "required": true
+    },
+    {
+      "key": "date",
+      "label": "Date",
+      "type": "date",
+      "default": "today",
+      "group": "Customer"
+    },
+    {
+      "key": "instrumentName",
+      "label": "Instrument name",
+      "default": "Jumbo Display",
+      "group": "Instrument"
+    },
+    {
+      "key": "model",
+      "label": "Model No.",
+      "default": "iJD-920",
+      "group": "Instrument"
+    },
+    {
+      "key": "make",
+      "label": "Make",
+      "default": "JETPACE TEST & MEASUREMENT INC.",
+      "group": "Instrument"
+    },
+    {
+      "key": "tLo",
+      "label": "Temperature range from (°C)",
+      "type": "number",
+      "default": "0",
+      "group": "Instrument"
+    },
+    {
+      "key": "tHi",
+      "label": "Temperature range to (°C)",
+      "type": "number",
+      "default": "70",
+      "group": "Instrument"
+    },
+    {
+      "key": "tTol",
+      "label": "Temperature uncertainty (± °C)",
+      "type": "number",
+      "default": "0.5",
+      "group": "Instrument"
+    },
+    {
+      "key": "rhLo",
+      "label": "RH range from (%)",
+      "type": "number",
+      "default": "0",
+      "group": "Instrument"
+    },
+    {
+      "key": "rhHi",
+      "label": "RH range to (%)",
+      "type": "number",
+      "default": "100",
+      "group": "Instrument"
+    },
+    {
+      "key": "rhTol",
+      "label": "RH uncertainty (± %RH)",
+      "type": "number",
+      "default": "3",
+      "group": "Instrument"
+    },
+    {
+      "key": "ambientTemp",
+      "label": "Ambient temperature",
+      "default": "28 ± 0.2°C",
+      "group": "Test conditions"
+    },
+    {
+      "key": "ambientRh",
+      "label": "Relative humidity",
+      "default": "39 ± 2%",
+      "group": "Test conditions"
+    },
+    {
+      "key": "std2Type",
+      "label": "Standard 2: device type",
+      "default": "HL-1D",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "std2Serial",
+      "label": "Standard 2: serial no.",
+      "default": "A23020728",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "std2Make",
+      "label": "Standard 2: make",
+      "default": "Rotronic",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "approvedBy",
+      "label": "Approved by",
+      "default": "Purvik Patel",
+      "group": "Sign-off"
+    },
+    {
+      "key": "checkedBy",
+      "label": "Checked by",
+      "default": "Jugal Patel",
+      "group": "Sign-off"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "text": "TEST CERTIFICATE OF {instrumentName}"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "serial",
+            "label": "Serial No."
+          },
+          {
+            "key": "ambientTemp",
+            "label": "Ambient Temperature"
+          }
+        ],
+        [
+          {
+            "key": "model",
+            "label": "Model No."
+          },
+          {
+            "key": "ambientRh",
+            "label": "Relative Humidity"
+          }
+        ],
+        [
+          {
+            "key": "make",
+            "label": "Make"
+          },
+          {
+            "label": "Range",
+            "text": "Temp - {tLo}-{tHi}°C\nRH - {rhLo}-{rhHi}%"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "CALIBRATION STANDARD USED"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "std2Type",
+            "label": "Device type"
+          },
+          {
+            "key": "std2Make",
+            "label": "Make"
+          }
+        ],
+        [
+          {
+            "key": "std2Serial",
+            "label": "Serial No."
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "table": "results"
+    },
+    {
+      "type": "spacer",
+      "height": "5mm"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "date",
+            "label": "Date of Calibration"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "type": "signoff",
+      "rows": [
+        [
+          {
+            "key": "customer",
+            "label": "Customer Name"
+          },
+          {
+            "key": "approvedBy",
+            "label": "Approved by"
+          }
+        ],
+        [
+          {
+            "key": "instrumentName",
+            "label": "Instrument Name"
+          },
+          {
+            "key": "checkedBy",
+            "label": "Checked by"
+          }
+        ],
+        [
+          {
+            "key": "model",
+            "label": "Model No"
+          },
+          {
+            "key": "date",
+            "label": "Date"
+          }
+        ]
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "key": "results",
+      "role": "results",
+      "title": "Calibration points",
+      "caption": "Calibration Result",
+      "pointLabel": "{param}",
+      "fixedPoints": true,
+      "values": [
+        {
+          "key": "param",
+          "source": "point",
+          "hidden": true
+        },
+        {
+          "key": "unit",
+          "source": "point",
+          "hidden": true
+        },
+        {
+          "key": "tol",
+          "source": "point",
+          "hidden": true
+        },
+        {
+          "key": "ref",
+          "label": "Reference reading",
+          "source": "point"
+        },
+        {
+          "key": "deviation",
+          "label": "Deviation ({unit})",
+          "source": "unit",
+          "limit": "tol"
+        },
+        {
+          "key": "dev",
+          "source": "calc",
+          "expr": "ref + deviation"
+        }
+      ],
+      "points": [
+        {
+          "param": "Temperature",
+          "unit": "°C",
+          "tol": "{tTol}"
+        },
+        {
+          "param": "Humidity",
+          "unit": "%RH",
+          "tol": "{rhTol}"
+        }
+      ],
+      "columns": [
+        {
+          "label": "Parameter",
+          "show": "{param}"
+        },
+        {
+          "label": "Device",
+          "show": "{dev} {unit}"
+        },
+        {
+          "label": "Reference",
+          "show": "{ref} {unit}"
+        },
+        {
+          "label": "Deviation",
+          "show": "{deviation} {unit}"
+        },
+        {
+          "label": "(±) Expected\nUncertainty",
+          "show": "± {tol} {unit}"
+        }
+      ]
+    }
+  ]
+}

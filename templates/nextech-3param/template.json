@@ -1,0 +1,146 @@
+{
+  "name": "Clean Room DP + T + RH Indicator",
+  "family": "Nextech",
+  "layout": "nextech",
+  "pageMode": "perUnit",
+  "dateFormat": "DD-MM-YYYY",
+  "fileName": "{customer} - Cleanroom 3-parameter indicator TC - {quantity} - {calDate}",
+  "letterhead": { "dir": "nextech", "header": "header.jpeg", "footer": "footer.jpeg", "signature": "signature.png" },
+  "page": { "top": "41mm", "bottom": "24mm", "left": "10mm", "right": "10mm" },
+  "serials": { "prefix": "260801", "start": "01", "count": 1 },
+  "fields": [
+    { "key": "customer", "label": "Customer (for file name and history, not printed)", "default": "Nextech", "group": "Customer", "required": true },
+    { "key": "orderNo", "label": "Order number", "default": "NES/2026-27/45", "group": "Customer" },
+
+    { "key": "product", "label": "Product", "default": "CLEAN ROOM DISPLAY", "group": "Report" },
+    { "key": "calDate", "label": "Calibration date", "type": "date", "default": "today", "group": "Report" },
+    { "key": "dueDate", "label": "Calibration due date", "type": "date", "autoFrom": { "field": "calDate", "years": 1, "days": -1 }, "group": "Report" },
+    { "key": "page", "label": "Page", "default": "1/1", "group": "Report" },
+    { "key": "reportNo", "label": "Report no.", "default": "001", "group": "Report" },
+
+    { "key": "nomenclature", "label": "Nomenclature", "default": "Clean Room DP Indicator", "group": "Item" },
+    { "key": "manufacturer", "label": "Manufacturer", "default": "Nextech Sensors and Controls", "group": "Item" },
+    { "key": "model", "label": "Model", "default": "NCRD4100", "group": "Item" },
+
+    { "key": "dpLo", "label": "DP range from", "type": "number", "default": "0", "group": "Differential pressure" },
+    { "key": "dpHi", "label": "DP range to", "type": "number", "default": "250", "group": "Differential pressure" },
+    { "key": "dpUnit", "label": "DP unit", "default": "Pa", "group": "Differential pressure" },
+    { "key": "dpTol", "label": "Permissible error (± Pa)", "type": "number", "default": "1", "group": "Differential pressure" },
+
+    { "key": "tLo", "label": "Temperature range from (°C)", "type": "number", "default": "0", "group": "Temperature" },
+    { "key": "tHi", "label": "Temperature range to (°C)", "type": "number", "default": "50", "group": "Temperature" },
+    { "key": "tTol", "label": "Permissible error (± °C), blank prints ______", "type": "number", "default": "0.2", "group": "Temperature" },
+
+    { "key": "rhLo", "label": "RH range from (%)", "type": "number", "default": "0", "group": "Relative humidity" },
+    { "key": "rhHi", "label": "RH range to (%)", "type": "number", "default": "100", "group": "Relative humidity" },
+    { "key": "rhTol", "label": "Permissible error (± %RH), blank prints ______", "type": "number", "default": "2", "group": "Relative humidity" },
+
+    { "key": "testedBy", "label": "Tested by (engineer)", "default": "JUGAL PATEL", "group": "Sign-off" }
+  ],
+  "tables": [
+    {
+      "key": "equipment",
+      "role": "equipment",
+      "title": "Test equipment used",
+      "values": [
+        { "key": "item", "label": "Item", "source": "point" },
+        { "key": "make", "label": "Make", "source": "point" },
+        { "key": "model", "label": "Model", "source": "point" },
+        { "key": "srno", "label": "Sr. No.", "source": "point" },
+        { "key": "testedBy", "label": "Tested by", "source": "point" },
+        { "key": "reportNo", "label": "Report No.", "source": "point" },
+        { "key": "validUpto", "label": "Valid up to", "source": "point" }
+      ],
+      "points": [
+        { "item": "Digital Manometer", "make": "Testo", "model": "Testo 510", "srno": "51468440/812", "testedBy": "Pressure Indicating Device", "reportNo": "VILLP/25-26/O-0654", "validUpto": "14-Sep-26" }
+      ],
+      "columns": [
+        { "label": "Sr.\nNo.", "show": "{n}", "width": "7%" },
+        { "label": "Item", "show": "{item}", "width": "19%" },
+        { "label": "Make", "show": "{make}" },
+        { "label": "Model", "show": "{model}" },
+        { "label": "Sr. No.", "show": "{srno}" },
+        { "label": "Tested by", "show": "{testedBy}", "width": "15%" },
+        { "label": "Report No.", "show": "{reportNo}", "width": "13%" },
+        { "label": "Valid up to", "show": "{validUpto}", "width": "11%" }
+      ]
+    },
+    {
+      "key": "dp",
+      "pointsFromRange": { "value": "nominal", "lo": "dpLo", "hi": "dpHi", "count": 5 },
+      "role": "accuracy",
+      "title": "Differential pressure points",
+      "heading": "Basic accuracy - Differential Pressure",
+      "permissible": "± {dpTol} Pa",
+      "range": "{dpLo} to {dpHi} {dpUnit}",
+      "pointLabel": "{nominal} {dpUnit}",
+      "values": [
+        { "key": "nominal", "label": "Nominal ({dpUnit})", "source": "point" },
+        { "key": "error", "label": "Max error ({dpUnit})", "source": "unit", "limit": "dpTol" },
+        { "key": "measured", "source": "calc", "expr": "nominal + error" }
+      ],
+      "points": [{ "nominal": "0" }, { "nominal": "50" }, { "nominal": "100" }, { "nominal": "200" }, { "nominal": "250" }],
+      "columns": [
+        { "label": "Nominal Pressure\nP N", "show": "{nominal}", "width": "36%" },
+        { "label": "Measured\nPressure\nP M", "group": "Display", "show": "{measured}" },
+        { "label": "Max Error\n(in {dpUnit})", "group": "Display", "show": "{error}" }
+      ]
+    },
+    {
+      "key": "temp",
+      "pointsFromRange": { "value": "nominal", "lo": "tLo", "hi": "tHi", "count": 5 },
+      "role": "accuracy",
+      "title": "Temperature points",
+      "heading": "Basic accuracy - Temperature",
+      "permissible": "± {tTol|______} °C",
+      "range": "{tLo} to {tHi} °C",
+      "pointLabel": "{nominal} °C",
+      "values": [
+        { "key": "nominal", "label": "Nominal (°C)", "source": "point" },
+        { "key": "error", "label": "Max error (°C)", "source": "unit", "limit": "tTol" },
+        { "key": "measured", "source": "calc", "expr": "nominal + error" }
+      ],
+      "points": [{ "nominal": "0" }, { "nominal": "10" }, { "nominal": "25" }, { "nominal": "40" }, { "nominal": "50" }],
+      "columns": [
+        { "label": "Nominal\nTemperature\nT N", "show": "{nominal}", "width": "33%" },
+        { "label": "Measured\nTemperature\nT M", "group": "Display", "show": "{measured}" },
+        { "label": "Max Error\n(in °C)", "group": "Display", "show": "{error}" }
+      ]
+    },
+    {
+      "key": "rh",
+      "pointsFromRange": { "value": "nominal", "lo": "rhLo", "hi": "rhHi", "count": 5 },
+      "role": "accuracy",
+      "title": "Relative humidity points",
+      "heading": "Basic accuracy - Relative Humidity",
+      "permissible": "± {rhTol|______} %RH",
+      "range": "{rhLo} to {rhHi} %RH",
+      "pointLabel": "{nominal} %RH",
+      "values": [
+        { "key": "nominal", "label": "Nominal (%RH)", "source": "point" },
+        { "key": "error", "label": "Max error (%RH)", "source": "unit", "limit": "rhTol" },
+        { "key": "measured", "source": "calc", "expr": "nominal + error" }
+      ],
+      "points": [{ "nominal": "0" }, { "nominal": "25" }, { "nominal": "50" }, { "nominal": "75" }, { "nominal": "100" }],
+      "columns": [
+        { "label": "Nominal\nHumidity\nRH N", "show": "{nominal}", "width": "33%" },
+        { "label": "Measured\nHumidity\nRH M", "group": "Display", "show": "{measured}" },
+        { "label": "Max Error\n(in %RH)", "group": "Display", "show": "{error}" }
+      ]
+    },
+    {
+      "key": "checks",
+      "role": "checks",
+      "title": "Other tests",
+      "values": [
+        { "key": "name", "label": "Test", "source": "point" },
+        { "key": "detail", "label": "Detail", "source": "point" },
+        { "key": "result", "label": "Result", "source": "point" }
+      ],
+      "points": [
+        { "name": "Power Supply", "detail": "24 VDC", "result": "OK" },
+        { "name": "RS485 communication test", "detail": "", "result": "OK" }
+      ]
+    }
+  ]
+}

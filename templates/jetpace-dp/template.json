@@ -1,0 +1,77 @@
+{
+  "name": "Differential Pressure Transmitter (iDP-110)",
+  "family": "Jetpace",
+  "layout": "jetpace",
+  "pageMode": "perUnit",
+  "dateFormat": "DD/MM/YYYY",
+  "fileName": "{customer} - DP transmitter TC - {quantity} - {date}",
+  "letterhead": { "dir": "jetpace", "header": "header.png", "footer": "footer.png", "stamp": "stamp.png", "headerHeight": "29.6mm", "footerHeight": "13mm" },
+  "page": { "top": "42mm", "bottom": "20mm", "left": "15mm", "right": "15mm" },
+  "serials": { "prefix": "iDP", "start": "0231", "count": 1 },
+  "fields": [
+    { "key": "customer", "label": "Customer name", "group": "Customer", "required": true },
+    { "key": "date", "label": "Date", "type": "date", "default": "today", "group": "Customer" },
+
+    { "key": "instrumentName", "label": "Instrument name", "default": "Differential Pressure Transmitter", "group": "Instrument" },
+    { "key": "model", "label": "Model No.", "default": "iDP-110", "group": "Instrument" },
+    { "key": "make", "label": "Make", "default": "JETPACE TEST & MEASUREMENT INC.", "group": "Instrument" },
+    { "key": "signal", "label": "Input (signal)", "default": "0-10VDC", "group": "Instrument" },
+    { "key": "rangeLo", "label": "Range from", "type": "number", "default": "0", "group": "Instrument" },
+    { "key": "rangeHi", "label": "Range to", "type": "number", "default": "100", "group": "Instrument" },
+    { "key": "rangeUnit", "label": "Unit", "default": "Pa", "group": "Instrument" },
+    { "key": "tolPct", "label": "Sp. accuracy (% of FS, printed only)", "type": "number", "default": "0.15", "group": "Instrument" },
+    { "key": "tol", "label": "Permissible error (± same unit as range)", "type": "number", "default": "1", "group": "Instrument" },
+
+    { "key": "ambientTemp", "label": "Ambient temperature", "default": "28 ± 0.2°C", "group": "Test conditions" },
+    { "key": "ambientRh", "label": "Relative humidity", "default": "39 ± 2%", "group": "Test conditions" },
+
+    { "key": "std2Name", "label": "Standard: device name", "default": "Testo 510", "group": "Calibration standards" },
+    { "key": "std2Model", "label": "Standard: model no.", "default": "062022001", "group": "Calibration standards" },
+    { "key": "std2Make", "label": "Standard: make", "default": "Testo", "group": "Calibration standards" },
+
+    { "key": "approvedBy", "label": "Approved by", "default": "Purvik Patel", "group": "Sign-off" },
+    { "key": "checkedBy", "label": "Checked by", "default": "Binal Patel", "group": "Sign-off" }
+  ],
+  "blocks": [
+    { "type": "title", "text": "TEST CERTIFICATE OF {instrumentName}" },
+    { "type": "grid", "rows": [
+      [{ "key": "serial", "label": "Serial No." }, { "key": "ambientTemp", "label": "Ambient Temperature" }],
+      [{ "key": "model", "label": "Model No." }, { "key": "ambientRh", "label": "Relative Humidity" }],
+      [{ "label": "Sp. Accuracy", "text": "{tolPct}% FS" }, { "key": "signal", "label": "Input" }],
+      [{ "key": "make", "label": "Make" }, { "label": "Range", "text": "{rangeLo}-{rangeHi} {rangeUnit}" }]
+    ] },
+    { "type": "heading", "text": "CALIBRATION STANDARD USED" },
+    { "type": "grid", "rows": [
+      [{ "key": "std2Name", "label": "Device Name" }, { "key": "std2Make", "label": "Make" }],
+      [{ "key": "std2Model", "label": "Model No." }, null]
+    ] },
+    { "type": "table", "table": "results" },
+    { "type": "signoff", "rows": [
+      [{ "key": "customer", "label": "Customer name" }, { "key": "approvedBy", "label": "Approved by" }],
+      [{ "key": "instrumentName", "label": "Instrument name" }, { "key": "checkedBy", "label": "Checked by" }],
+      [{ "key": "model", "label": "Model No" }, { "key": "date", "label": "Date" }]
+    ] }
+  ],
+  "tables": [
+    {
+      "key": "results",
+      "pointsFromRange": { "value": "ref", "lo": "rangeLo", "hi": "rangeHi", "count": 5 },
+      "role": "results",
+      "title": "Calibration points",
+      "caption": "Calibration Result",
+      "pointLabel": "{ref} {rangeUnit}",
+      "values": [
+        { "key": "ref", "label": "Reference ({rangeUnit})", "source": "point" },
+        { "key": "error", "label": "Error ({rangeUnit})", "source": "unit", "limit": "tol" },
+        { "key": "dev", "source": "calc", "expr": "ref + error" }
+      ],
+      "points": [{ "ref": "5" }, { "ref": "50" }, { "ref": "100" }],
+      "columns": [
+        { "label": "Range", "show": "{rangeLo}-{rangeHi} {rangeUnit}", "merge": true },
+        { "label": "Device Output", "show": "{dev}" },
+        { "label": "Reference", "show": "{ref}" },
+        { "label": "Error", "show": "{error}" }
+      ]
+    }
+  ]
+}

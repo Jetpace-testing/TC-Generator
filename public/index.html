@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TC Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">TC Generator</div>
+  <nav class="nav">
+    <a href="/" class="active">Certificates</a>
+    <a href="/library">Library</a>
+  </nav>
+  <label class="tpl">
+    <span>Certificate type</span>
+    <select id="template"></select>
+  </label>
+  <div class="spacer"></div>
+  <button id="btn-history" class="ghost">History</button>
+  <button id="btn-defaults" class="ghost" title="Use the current details as the starting point for this certificate type">Save as defaults</button>
+  <button id="btn-clear" class="ghost" title="Start again from the saved defaults">Clear form</button>
+  <button id="btn-generate" class="primary">Generate PDF</button>
+  <div class="usermenu">
+    <button id="btn-user" class="ghost" title="Account"></button>
+    <div class="menu" id="menu" hidden>
+      <button id="btn-password">Change password</button>
+      <button id="btn-users" hidden>Manage users</button>
+      <div class="menu-info" id="net-info"></div>
+      <button id="btn-logout">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="form" id="form"></section>
+  <section class="preview">
+    <div id="messages"></div>
+    <iframe id="preview" title="Certificate preview"></iframe>
+  </section>
+</main>
+
+<dialog id="history">
+  <div class="dlg-head">
+    <h2>Issued certificates</h2>
+    <div class="spacer"></div>
+    <button class="ghost" data-close>Close</button>
+  </div>
+  <p class="hint"><b>Reuse details</b> loads everything except the readings, with today's date. Use it for the next customer. <b>Exact copy</b> also loads the readings, to reissue a certificate.</p>
+  <div class="dlg-body"><table id="history-table"></table></div>
+</dialog>
+
+<dialog id="password-dialog">
+  <form class="dlg-form" id="password-form">
+    <div class="dlg-head"><h2>Change password</h2></div>
+    <div class="dlg-body fields one-col">
+      <div class="field"><label>Current password</label><input type="password" name="current" autocomplete="current-password" required></div>
+      <div class="field"><label>New password (at least 8 characters)</label><input type="password" name="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label>Confirm new password</label><input type="password" name="confirm" autocomplete="new-password" required></div>
+      <p class="err" data-error></p>
+    </div>
+    <div class="dlg-foot"><button type="button" class="ghost" data-close>Cancel</button><button class="primary">Change password</button></div>
+  </form>
+</dialog>
+
+<dialog id="users-dialog">
+  <div class="dlg-head">
+    <h2>Users</h2>
+    <div class="spacer"></div>
+    <button class="ghost" data-close>Close</button>
+  </div>
+  <div class="dlg-body">
+    <table id="users-table"></table>
+    <form id="user-form" class="user-form">
+      <h3>Add a user</h3>
+      <div class="row">
+        <div class="field"><label>User name</label><input name="name" required pattern="[A-Za-z0-9._-]{2,32}" autocomplete="off"></div>
+        <div class="field"><label>Password (8+ characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div>
+        <label class="check"><input type="checkbox" name="admin"> Administrator</label>
+        <button class="primary">Add user</button>
+      </div>
+      <p class="err" data-error></p>
+    </form>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

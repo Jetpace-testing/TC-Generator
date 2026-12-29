@@ -1,0 +1,366 @@
+{
+  "name": "Digital Panel Indicator (DI-101)",
+  "family": "Jetpace",
+  "layout": "jetpace",
+  "pageMode": "perUnit",
+  "dateFormat": "DD/MM/YYYY",
+  "fileName": "{customer|No customer} - Digital panel indicator TC - {quantity} - {date}",
+  "letterhead": {
+    "dir": "jetpace",
+    "header": "header.png",
+    "footer": "footer.png",
+    "stamp": "stamp.png",
+    "headerHeight": "29.6mm",
+    "footerHeight": "13mm"
+  },
+  "page": {
+    "top": "42mm",
+    "bottom": "20mm",
+    "left": "15mm",
+    "right": "15mm"
+  },
+  "serials": {
+    "prefix": "",
+    "start": "062023685",
+    "count": 1
+  },
+  "fields": [
+    {
+      "key": "customer",
+      "label": "Customer name (optional)",
+      "group": "Customer"
+    },
+    {
+      "key": "date",
+      "label": "Date",
+      "type": "date",
+      "default": "today",
+      "group": "Customer"
+    },
+    {
+      "key": "instrumentName",
+      "label": "Instrument name",
+      "default": "Digital Panel Indicator",
+      "group": "Instrument"
+    },
+    {
+      "key": "model",
+      "label": "Model No.",
+      "default": "DI-101",
+      "group": "Instrument"
+    },
+    {
+      "key": "make",
+      "label": "Make",
+      "default": "JETPACE TEST & MEASUREMENT INC.",
+      "group": "Instrument"
+    },
+    {
+      "key": "accPct",
+      "label": "Sp. accuracy (% of FS, printed)",
+      "type": "number",
+      "default": "0.5",
+      "group": "Instrument"
+    },
+    {
+      "key": "errLimit",
+      "label": "Flag errors above (± % of FS)",
+      "type": "number",
+      "default": "0.25",
+      "group": "Instrument"
+    },
+    {
+      "key": "inLo",
+      "label": "Input from",
+      "type": "number",
+      "default": "4",
+      "group": "Input signal"
+    },
+    {
+      "key": "inHi",
+      "label": "Input to",
+      "type": "number",
+      "default": "20",
+      "group": "Input signal"
+    },
+    {
+      "key": "inUnit",
+      "label": "Input unit",
+      "default": "mA",
+      "group": "Input signal"
+    },
+    {
+      "key": "lo",
+      "label": "Display range from",
+      "type": "number",
+      "default": "0",
+      "group": "Display range"
+    },
+    {
+      "key": "hi",
+      "label": "Display range to",
+      "type": "number",
+      "default": "100",
+      "group": "Display range"
+    },
+    {
+      "key": "unit",
+      "label": "Display unit (blank if none)",
+      "default": "",
+      "group": "Display range"
+    },
+    {
+      "key": "ambientTemp",
+      "label": "Ambient temperature",
+      "default": "28 ± 0.2°C",
+      "group": "Test conditions"
+    },
+    {
+      "key": "ambientRh",
+      "label": "Relative humidity",
+      "default": "39 ± 2%",
+      "group": "Test conditions"
+    },
+    {
+      "key": "stdName",
+      "label": "Standard: equipment",
+      "default": "mA Source Calibrator",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "stdSerial",
+      "label": "Standard: serial no.",
+      "default": "183170258",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "stdModel",
+      "label": "Standard: model no.",
+      "default": "KM-CAL-804",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "stdMake",
+      "label": "Standard: make",
+      "default": "Kusum-Meco Import Export Pvt Ltd",
+      "group": "Calibration standards"
+    },
+    {
+      "key": "approvedBy",
+      "label": "Approved by",
+      "default": "Purvik Patel",
+      "group": "Sign-off"
+    },
+    {
+      "key": "checkedBy",
+      "label": "Checked by",
+      "default": "Raj Patel",
+      "group": "Sign-off"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "text": "TEST CERTIFICATE OF {instrumentName}"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "serial",
+            "label": "Serial No."
+          },
+          {
+            "key": "ambientTemp",
+            "label": "Ambient Temperature"
+          }
+        ],
+        [
+          {
+            "key": "model",
+            "label": "Model No."
+          },
+          {
+            "key": "ambientRh",
+            "label": "Relative Humidity"
+          }
+        ],
+        [
+          {
+            "label": "Sp. Accuracy",
+            "text": "{accPct}% FS"
+          },
+          {
+            "label": "Input",
+            "text": "{inLo}-{inHi}{inUnit}"
+          }
+        ],
+        [
+          {
+            "key": "make",
+            "label": "Make"
+          },
+          {
+            "label": "Range",
+            "text": "{lo}-{hi}{unit|}"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "CALIBRATION STANDARD USED"
+    },
+    {
+      "type": "grid",
+      "rows": [
+        [
+          {
+            "key": "stdName",
+            "label": "Equipment used"
+          },
+          {
+            "key": "stdSerial",
+            "label": "Serial No."
+          }
+        ],
+        [
+          null,
+          {
+            "key": "stdModel",
+            "label": "Model No."
+          }
+        ],
+        [
+          null,
+          {
+            "key": "stdMake",
+            "label": "Make"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "table": "results"
+    },
+    {
+      "type": "signoff",
+      "rows": [
+        [
+          {
+            "key": "customer",
+            "label": "Customer name"
+          },
+          {
+            "key": "approvedBy",
+            "label": "Approved by"
+          }
+        ],
+        [
+          {
+            "key": "instrumentName",
+            "label": "Instrument name"
+          },
+          {
+            "key": "checkedBy",
+            "label": "Checked by"
+          }
+        ],
+        [
+          {
+            "key": "model",
+            "label": "Model No"
+          },
+          {
+            "key": "date",
+            "label": "Date"
+          }
+        ]
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "key": "results",
+      "role": "results",
+      "title": "Test points",
+      "caption": "Test Result",
+      "pointLabel": "{applied} {inUnit}",
+      "pointsFromRange": {
+        "value": "applied",
+        "lo": "inLo",
+        "hi": "inHi",
+        "count": 5
+      },
+      "values": [
+        {
+          "key": "applied",
+          "label": "Applied ({inUnit})",
+          "source": "point"
+        },
+        {
+          "key": "actual",
+          "source": "calc",
+          "expr": "lo + (hi - lo) * (applied - inLo) / (inHi - inLo)",
+          "decimals": 2,
+          "trim": true
+        },
+        {
+          "key": "measured",
+          "label": "Measured",
+          "source": "unit"
+        },
+        {
+          "key": "deviation",
+          "source": "calc",
+          "expr": "measured - actual"
+        },
+        {
+          "key": "errPct",
+          "label": "Error (%)",
+          "source": "calc",
+          "expr": "(measured - actual) / (hi - lo) * 100",
+          "decimals": 2,
+          "limit": "errLimit"
+        }
+      ],
+      "points": [
+        {
+          "applied": "4"
+        },
+        {
+          "applied": "8"
+        },
+        {
+          "applied": "12"
+        },
+        {
+          "applied": "16"
+        },
+        {
+          "applied": "20"
+        }
+      ],
+      "columns": [
+        {
+          "label": "Applied Range\n({inUnit})",
+          "show": "{applied}"
+        },
+        {
+          "label": "Actual Range\n{lo} to {hi} {unit|}",
+          "show": "{actual}"
+        },
+        {
+          "label": "Measured\n{unit|}",
+          "show": "{measured}"
+        },
+        {
+          "label": "Error(%)",
+          "show": "{errPct}"
+        }
+      ]
+    }
+  ]
+}

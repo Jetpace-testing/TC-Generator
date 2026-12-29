@@ -1,0 +1,28 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: #fff;
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+.lh-header { position: absolute; top: 0; left: 0; width: 100%; display: block; }
+.lh-footer { position: absolute; bottom: 0; left: 0; width: 100%; display: block; }
+.content { position: absolute; display: flex; flex-direction: column; }
+table { border-collapse: collapse; }
+.l { text-align: left; }
+.c { text-align: center; }
+.r { text-align: right; }
+@media screen {
+  body { background: #d6d8dc; padding: 12px 0; }
+  .page { margin: 0 auto 12px; box-shadow: 0 1px 6px rgba(0, 0, 0, .25); }
+}

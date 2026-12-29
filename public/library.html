@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library - TC Generator</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">TC Generator</div>
+  <nav class="nav">
+    <a href="/">Certificates</a>
+    <a href="/library" class="active">Library</a>
+  </nav>
+  <div class="spacer"></div>
+  <span class="who" id="who"></span>
+  <button id="btn-logout" class="ghost">Sign out</button>
+</header>
+
+<main class="lib">
+  <section class="lib-list">
+    <div class="lib-search">
+      <div class="lib-search-row">
+        <input id="search" type="search" placeholder="Search documents…" autocomplete="off" autofocus>
+        <button id="btn-upload" class="primary" title="Add PDF files to the library (you can also drag them onto the list)">Upload PDF</button>
+        <input id="upload-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+      </div>
+      <div class="hint" id="count"></div>
+      <div class="lib-status" id="upload-status" role="status"></div>
+    </div>
+    <ul id="files"></ul>
+  </section>
+
+  <section class="lib-preview" id="preview-pane">
+    <div class="lib-preview-head">
+      <div class="lib-preview-title" id="preview-title">Preview</div>
+      <a id="preview-download" class="btn" hidden>Download</a>
+      <a id="preview-open" class="btn ghost" target="_blank" hidden>Open in new tab</a>
+      <button id="preview-close" class="ghost" hidden>Close</button>
+    </div>
+    <div class="lib-empty" id="preview-empty">Select a document to preview it here.</div>
+    <iframe id="viewer" title="Document preview" hidden></iframe>
+  </section>
+</main>
+<script type="module" src="/library.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "name": "Air Velocity Transmitter",
+  "family": "Jetpace",
+  "layout": "jetpace",
+  "pageMode": "perUnit",
+  "dateFormat": "DD/MM/YYYY",
+  "fileName": "{customer} - Air velocity TC - {quantity} - {date}",
+  "letterhead": { "dir": "jetpace", "header": "header.png", "footer": "footer.png", "stamp": "stamp.png", "headerHeight": "29.6mm", "footerHeight": "13mm" },
+  "page": { "top": "42mm", "bottom": "20mm", "left": "15mm", "right": "15mm" },
+  "serials": { "prefix": "iAF2606", "start": "01", "count": 1 },
+  "fields": [
+    { "key": "customer", "label": "Customer name", "group": "Customer", "required": true },
+    { "key": "date", "label": "Date", "type": "date", "default": "today", "group": "Customer" },
+
+    { "key": "instrumentName", "label": "Instrument name", "default": "Air Velocity Transmitter", "group": "Instrument" },
+    { "key": "model", "label": "Model No.", "default": "iAF-400", "group": "Instrument" },
+    { "key": "make", "label": "Make", "default": "JETPACE TEST & MEASUREMENT INC.", "group": "Instrument" },
+    { "key": "output", "label": "Output", "default": "4-20mA", "group": "Instrument" },
+    { "key": "rangeLo", "label": "Range from", "type": "number", "default": "0", "group": "Instrument" },
+    { "key": "rangeHi", "label": "Range to", "type": "number", "default": "20", "group": "Instrument" },
+    { "key": "rangeUnit", "label": "Unit", "default": "m/s", "group": "Instrument" },
+    { "key": "tolPct", "label": "Accuracy (± % of FS)", "type": "number", "default": "2", "group": "Instrument" },
+
+    { "key": "ambientTemp", "label": "Ambient temperature", "default": "28 ± 0.2°C", "group": "Test conditions" },
+    { "key": "ambientRh", "label": "Relative humidity", "default": "39 ± 2%", "group": "Test conditions" },
+
+    { "key": "std1Name", "label": "Standard 1: equipment", "default": "Rish Multi 2", "group": "Calibration standards" },
+    { "key": "std1Serial", "label": "Standard 1: serial no.", "default": "5723804", "group": "Calibration standards" },
+    { "key": "std1Model", "label": "Standard 1: model no.", "default": "5520A", "group": "Calibration standards" },
+    { "key": "std1Make", "label": "Standard 1: make", "default": "Rishabh Instruments Pvt. Ltd.", "group": "Calibration standards" },
+    { "key": "std2Type", "label": "Standard 2: device type", "default": "EE75", "group": "Calibration standards" },
+    { "key": "std2Serial", "label": "Standard 2: serial no.", "default": "221312000018", "group": "Calibration standards" },
+    { "key": "std2Model", "label": "Standard 2: model name", "default": "Air / Gas Velocity Transmitter", "group": "Calibration standards" },
+    { "key": "std2Make", "label": "Standard 2: make", "default": "E+E Elektronik", "group": "Calibration standards" },
+
+    { "key": "approvedBy", "label": "Approved by", "default": "Purvik Patel", "group": "Sign-off" },
+    { "key": "checkedBy", "label": "Checked by", "default": "Parth Rana", "group": "Sign-off" }
+  ],
+  "blocks": [
+    { "type": "title", "text": "TEST CERTIFICATE OF {instrumentName}" },
+    { "type": "grid", "rows": [
+      [{ "key": "serial", "label": "Serial No." }, { "key": "ambientTemp", "label": "Ambient Temperature" }],
+      [{ "key": "model", "label": "Model No." }, { "key": "ambientRh", "label": "Relative Humidity" }],
+      [{ "label": "Sp. Accuracy", "text": "± {tolPct}% FS" }, { "key": "output", "label": "Output" }],
+      [{ "key": "make", "label": "Make" }, { "label": "Range", "text": "{rangeLo} - {rangeHi} {rangeUnit}" }]
+    ] },
+    { "type": "heading", "text": "CALIBRATION STANDARD USED" },
+    { "type": "grid", "rows": [
+      [{ "key": "std1Name", "label": "Equipment used" }, { "key": "std1Serial", "label": "Serial No." }],
+      [null, { "key": "std1Model", "label": "Model No." }],
+      [null, { "key": "std1Make", "label": "Make" }]
+    ] },
+    { "type": "heading", "text": "CALIBRATION STANDARD USED" },
+    { "type": "grid", "rows": [
+      [{ "key": "std2Type", "label": "Device type" }, { "key": "std2Model", "label": "Model Name" }],
+      [{ "key": "std2Serial", "label": "Serial No." }, { "key": "std2Make", "label": "Make" }]
+    ] },
+    { "type": "table", "table": "results" },
+    { "type": "signoff", "rows": [
+      [{ "key": "customer", "label": "Customer name" }, { "key": "approvedBy", "label": "Approved by" }],
+      [{ "key": "instrumentName", "label": "Instrument name" }, { "key": "checkedBy", "label": "Checked by" }],
+      [{ "key": "model", "label": "Model No" }, { "key": "date", "label": "Date" }]
+    ] }
+  ],
+  "tables": [
+    {
+      "key": "results",
+      "pointsFromRange": { "value": "ref", "lo": "rangeLo", "hi": "rangeHi", "count": 5 },
+      "role": "results",
+      "title": "Calibration points",
+      "caption": "Calibration Result",
+      "pointLabel": "{ref} {rangeUnit}",
+      "values": [
+        { "key": "ref", "label": "Reference ({rangeUnit})", "source": "point" },
+        { "key": "deviation", "label": "Deviation ({rangeUnit})", "source": "unit", "limit": "tolPct / 100 * (rangeHi - rangeLo)" },
+        { "key": "dev", "source": "calc", "expr": "ref + deviation" },
+        { "key": "devmA", "source": "calc", "expr": "4 + 16 * (dev - rangeLo) / (rangeHi - rangeLo)", "decimals": 2 },
+        { "key": "refmA", "source": "calc", "expr": "4 + 16 * (ref - rangeLo) / (rangeHi - rangeLo)", "decimals": 2, "trim": true }
+      ],
+      "points": [{ "ref": "0" }, { "ref": "5" }, { "ref": "10" }, { "ref": "15" }, { "ref": "20" }],
+      "columns": [
+        { "label": "Range", "show": "{rangeLo} - {rangeHi} {rangeUnit}", "merge": true },
+        { "label": "Device (Output)", "show": "{dev}{rangeUnit}  ({devmA} mA)" },
+        { "label": "Reference (mA)", "show": "{ref}{rangeUnit}  ({refmA} mA)" },
+        { "label": "Deviation\nin {rangeUnit}", "show": "{deviation}" },
+        { "label": "(±) Expected\nUncertainty of FS", "show": "± {tolPct}%" }
+      ]
+    }
+  ]
+}
