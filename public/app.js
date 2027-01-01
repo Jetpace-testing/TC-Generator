@@ -112,7 +112,7 @@ function renderForm() {
     optionsCard(),
     serialsCard(),
     ...fieldCards(),
-    ...T.tables.filter((t) => shown(t.showIf, S.fields) && pointValues(t).some((v) => !v.hidden)).map(pointsCard),
+    ...T.tables.filter((t) => shown(t.showIf, S.fields) && (t.addRows || pointValues(t).some((v) => !v.hidden))).map(pointsCard),
     readingsCard(),
   );
 }
@@ -253,7 +253,8 @@ function fieldCards() {
 }
 
 // Batch values of a table: the test points, and per-point values typed once for all
-// units (e.g. the reference reading). Tables with "fixedPoints" keep their rows.
+// units (e.g. the reference reading). Tables with "fixedPoints" keep their rows; "addRows"
+// shows the card just to add and remove rows, when everything in a row is typed per unit.
 function pointsCard(t) {
   const cols = pointValues(t).filter((v) => !v.hidden);
   const rows = S.points[t.key];
@@ -318,7 +319,7 @@ function readingColumns() {
     S.points[t.key].forEach((p, r) => {
       if (!shown(p.showIf ?? t.points?.[r]?.showIf, S.fields)) return;
       const pointVars = Object.fromEntries(pointValues(t).map((v) => [v.key, fill(p[v.key] ?? '', scope())]));
-      const pointLabel = fill(t.pointLabel ?? `Point ${r + 1}`, { ...scope(), ...pointVars });
+      const pointLabel = fill(t.pointLabel ?? `Point ${r + 1}`, { ...scope(), ...pointVars, n: String(r + 1) });
       uv.forEach((v, i) => cols.push({
         t, r, v, first: i === 0, span: uv.length, pointLabel,
         label: fill(v.label ?? v.key, { ...scope(), ...pointVars }),
@@ -346,12 +347,13 @@ function readingsCard() {
   const body = h('tbody', {}, list.map((serial, u) => h('tr', {},
     h('td', { class: 'serial' }, serial),
     cols.map((c, ci) => h('td', {}, h('input', {
-      inputmode: 'decimal',
+      inputmode: c.v.text ? 'text' : 'decimal',
       value: S.readings[u]?.[c.t.key]?.[c.r]?.[c.v.key] ?? '',
       'data-u': u,
       'data-c': ci,
       'data-t': c.t.key,
       'data-r': c.r,
+      'data-k': c.v.key,
       oninput: (e) => { setReading(u, c, e.target.value); changed({ keepFocus: true }); },
       onkeydown: (e) => {
         if (e.key !== 'Enter') return;
@@ -483,7 +485,7 @@ function markBadReadings(warnings) {
   document.querySelectorAll('#readings input.bad').forEach((el) => el.classList.remove('bad'));
   for (const w of warnings) {
     document.querySelectorAll(`#readings input[data-u="${w.unit}"][data-t="${w.table}"][data-r="${w.row}"]`)
-      .forEach((el) => el.classList.add('bad'));
+      .forEach((el) => { if (!w.inputs?.length || w.inputs.includes(el.dataset.k)) el.classList.add('bad'); });
   }
 }
 

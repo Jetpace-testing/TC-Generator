@@ -16,7 +16,7 @@ top:{{ page.top or '20mm' }};bottom:{{ page.bottom or '15mm' }};left:{{ page.lef
     {% if tb.range %}<tr><th class="range" colspan="{{ tb.columnCount }}">RANGE:&nbsp; {{ tb.range }}</th></tr>{% endif %}
     {% for hr in tb.headerRows %}
     <tr>
-      {% for h in hr %}<th colspan="{{ h.colspan }}" rowspan="{{ h.rowspan }}"{% if h.width %} style="width:{{ h.width }}"{% endif %}>{{ h.label | nl2br }}</th>{% endfor %}
+      {% for h in hr %}<th colspan="{{ h.colspan }}" rowspan="{{ h.rowspan }}"{% if h.width %} style="width:{{ h.width }}"{% endif %}>{{ h.label | nl2br }}{% if h.sub %}<div class="sub">{{ h.sub | nl2br }}</div>{% endif %}</th>{% endfor %}
     </tr>
     {% endfor %}
   </thead>
@@ -26,6 +26,7 @@ top:{{ page.top or '20mm' }};bottom:{{ page.bottom or '15mm' }};left:{{ page.lef
       {% for c in row.cells %}{% if not c.skip %}<td rowspan="{{ c.rowspan }}" class="{{ c.align or 'c' }}">{{ c.text | nl2br }}</td>{% endif %}{% endfor %}
     </tr>
     {% endfor %}
+    {% if tb.note %}<tr><td class="note" colspan="{{ tb.columnCount }}">{{ tb.note }}</td></tr>{% endif %}
   </tbody>
 </table>
 {% endmacro %}

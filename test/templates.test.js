@@ -282,28 +282,44 @@ test('leakage current: matches the Versil Pump certificate iUC261101', async () 
   assert.match(bad.warnings[0].message, /iUC261101.*0 mA.*0\.60 is outside ± 0\.5/);
 });
 
-test('digital panel indicator: 4-20 mA input shown as 0-100, error % of FS, no RS485 box', async () => {
+test('digital panel indicator: one row per display, as on the 10-display certificates iJD270101 and iJD270102', async () => {
+  const row = (tag, ...m) => ({ tag, ...Object.fromEntries(m.map((v, i) => [`m${i + 1}`, v])) });
   const { t, input: inp } = await input('jetpace-digital-panel-indicator', {
-    fields: { customer: 'X', date: '2026-12-05' },
-    serials: ['062023685'],
-    // The measured value is typed; the error % is worked out.
-    readings: [{ results: ['0', '25.2', '49.9', '75.08', '100'].map((measured) => ({ measured })) }],
+    fields: { customer: 'X', date: '2027-01-01' },
+    serials: ['iJD270101', 'iJD270102'],
+    readings: [
+      { displays: [row('', '0', '25', '50', '74.9', '99.9')] },
+      { displays: [row('TT-101', '0', '25.1', '49.9', '75.2', '100')] },
+    ],
   });
   const doc = buildDocument(t, inp);
-  assert.deepEqual(cellTexts(doc.pages[0].tables.results), [
-    ['4', '0', '0', '0.00'],
-    ['8', '25', '25.2', '0.20'],
-    ['12', '50', '49.9', '-0.10'],
-    ['16', '75', '75.08', '0.08'],
-    ['20', '100', '100', '0.00'],
-  ]);
+  const [one, two] = doc.pages.map((p) => p.tables.displays);
+  assert.deepEqual(cellTexts(one)[0], ['1', '', '0', '25', '50', '74.9', '99.9', '-0.10']);
+  assert.deepEqual(cellTexts(two)[0], ['1', 'TT-101', '0', '25.1', '49.9', '75.2', '100', '0.20']);
+  // Ten numbered rows, blank where there is no display.
+  assert.equal(one.rows.length, 10);
+  assert.deepEqual(cellTexts(one)[9], ['10', '', '', '', '', '', '', '']);
+  assert.equal(one.headerRows[0][2].label, 'Measured reading at Applied Range (mA)');
+  assert.deepEqual(one.headerRows[1].map((h) => `${h.label}/${h.sub}`), ['4 mA/Actual 0', '8 mA/Actual 25', '12 mA/Actual 50', '16 mA/Actual 75', '20 mA/Actual 100']);
+  assert.equal(doc.warnings.length, 0);
+
+  // The headings follow the input and display ranges.
+  const other = buildDocument(t, { ...inp, fields: { ...inp.fields, inLo: '0', inHi: '10', inUnit: 'V', lo: '-50', hi: '150' } });
+  assert.deepEqual(other.pages[0].tables.displays.headerRows[1].map((h) => `${h.label}/${h.sub}`), ['0 V/Actual -50', '2.5 V/Actual 0', '5 V/Actual 50', '7.5 V/Actual 100', '10 V/Actual 150']);
+
+  // Second display, one reading beyond ± 0.25 % FS: that reading alone is flagged.
+  const at = (...rows) => buildDocument(t, { ...inp, points: { displays: [{}, {}] }, readings: [{ displays: rows }] });
+  const bad = at(row('A', '0', '25', '50', '75', '100'), row('B', '0', '25', '49.7', '75.25', '100'));
+  assert.equal(bad.warnings.length, 1);
+  assert.match(bad.warnings[0].message, /iJD270101.*No\. 2.*12 mA.*-0\.30 is outside ± 0\.25/);
+  assert.deepEqual([bad.warnings[0].row, bad.warnings[0].inputs], [1, ['m3']]);
+  assert.equal(cellTexts(bad.pages[0].tables.displays)[1][7], '-0.30');
+  // A missing reading leaves the maximum error blank rather than judging by the other four.
+  assert.deepEqual(cellTexts(at(row('A', '0', '25', '50', '75')).pages[0].tables.displays)[0].slice(6), ['', '']);
+
   const range = doc.pages[0].blocks.find((b) => b.type === 'grid').rows.flat();
   assert.equal(range.find((c) => c?.label === 'Input').value, '4-20mA');
   assert.equal(range.find((c) => c?.label === 'Range').value, '0-100');
-  assert.equal(doc.warnings.length, 0);
-  // Flagged above ± 0.25 % FS (0.25 on a 0-100 range); the printed accuracy is separate.
-  assert.equal(buildDocument(t, { ...inp, readings: [{ results: [{ measured: '0.25' }] }] }).warnings.length, 0);
-  assert.equal(buildDocument(t, { ...inp, readings: [{ results: [{ measured: '-0.3' }] }] }).warnings.length, 1);
   // Customer name is optional on this certificate.
   assert.deepEqual(validate(t, { ...inp, fields: { ...inp.fields, customer: '' } }), []);
   assert.doesNotMatch((await renderCertificate(t, inp)).html, /<table class="uuc"/);

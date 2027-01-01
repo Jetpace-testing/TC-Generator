@@ -158,6 +158,48 @@
       "group": "Sign-off"
     }
   ],
+  "computed": [
+    {
+      "key": "in1",
+      "expr": "inLo + (inHi - inLo) * 0"
+    },
+    {
+      "key": "act1",
+      "expr": "lo + (hi - lo) * 0"
+    },
+    {
+      "key": "in2",
+      "expr": "inLo + (inHi - inLo) * 0.25"
+    },
+    {
+      "key": "act2",
+      "expr": "lo + (hi - lo) * 0.25"
+    },
+    {
+      "key": "in3",
+      "expr": "inLo + (inHi - inLo) * 0.5"
+    },
+    {
+      "key": "act3",
+      "expr": "lo + (hi - lo) * 0.5"
+    },
+    {
+      "key": "in4",
+      "expr": "inLo + (inHi - inLo) * 0.75"
+    },
+    {
+      "key": "act4",
+      "expr": "lo + (hi - lo) * 0.75"
+    },
+    {
+      "key": "in5",
+      "expr": "inLo + (inHi - inLo) * 1"
+    },
+    {
+      "key": "act5",
+      "expr": "lo + (hi - lo) * 1"
+    }
+  ],
   "blocks": [
     {
       "type": "title",
@@ -243,7 +285,7 @@
     },
     {
       "type": "table",
-      "table": "results"
+      "table": "displays"
     },
     {
       "type": "signoff",
@@ -283,82 +325,146 @@
   ],
   "tables": [
     {
-      "key": "results",
+      "key": "displays",
       "role": "results",
-      "title": "Test points",
+      "title": "Displays",
       "caption": "Test Result",
-      "pointLabel": "{applied} {inUnit}",
-      "pointsFromRange": {
-        "value": "applied",
-        "lo": "inLo",
-        "hi": "inHi",
-        "count": 5
-      },
+      "pointLabel": "No. {n}",
+      "addRows": true,
+      "minRows": 10,
+      "note": "Error (%) = (Measured – Actual) ÷ Span × 100. Max. Error = largest error among the five test points of that display.",
       "values": [
         {
-          "key": "applied",
-          "label": "Applied ({inUnit})",
-          "source": "point"
+          "key": "tag",
+          "label": "Tag name",
+          "source": "unit",
+          "text": true
         },
         {
-          "key": "actual",
-          "source": "calc",
-          "expr": "lo + (hi - lo) * (applied - inLo) / (inHi - inLo)",
-          "decimals": 2,
-          "trim": true
-        },
-        {
-          "key": "measured",
-          "label": "Measured",
+          "key": "m1",
+          "label": "{in1} {inUnit}",
           "source": "unit"
         },
         {
-          "key": "deviation",
-          "source": "calc",
-          "expr": "measured - actual"
+          "key": "m2",
+          "label": "{in2} {inUnit}",
+          "source": "unit"
         },
         {
-          "key": "errPct",
-          "label": "Error (%)",
+          "key": "m3",
+          "label": "{in3} {inUnit}",
+          "source": "unit"
+        },
+        {
+          "key": "m4",
+          "label": "{in4} {inUnit}",
+          "source": "unit"
+        },
+        {
+          "key": "m5",
+          "label": "{in5} {inUnit}",
+          "source": "unit"
+        },
+        {
+          "key": "e1",
+          "label": "Error (%) at {in1} {inUnit}",
           "source": "calc",
-          "expr": "(measured - actual) / (hi - lo) * 100",
+          "expr": "(m1 - (lo + (hi - lo) * 0)) / (hi - lo) * 100",
           "decimals": 2,
           "limit": "errLimit"
+        },
+        {
+          "key": "e2",
+          "label": "Error (%) at {in2} {inUnit}",
+          "source": "calc",
+          "expr": "(m2 - (lo + (hi - lo) * 0.25)) / (hi - lo) * 100",
+          "decimals": 2,
+          "limit": "errLimit"
+        },
+        {
+          "key": "e3",
+          "label": "Error (%) at {in3} {inUnit}",
+          "source": "calc",
+          "expr": "(m3 - (lo + (hi - lo) * 0.5)) / (hi - lo) * 100",
+          "decimals": 2,
+          "limit": "errLimit"
+        },
+        {
+          "key": "e4",
+          "label": "Error (%) at {in4} {inUnit}",
+          "source": "calc",
+          "expr": "(m4 - (lo + (hi - lo) * 0.75)) / (hi - lo) * 100",
+          "decimals": 2,
+          "limit": "errLimit"
+        },
+        {
+          "key": "e5",
+          "label": "Error (%) at {in5} {inUnit}",
+          "source": "calc",
+          "expr": "(m5 - (lo + (hi - lo) * 1)) / (hi - lo) * 100",
+          "decimals": 2,
+          "limit": "errLimit"
+        },
+        {
+          "key": "maxErr",
+          "source": "calc",
+          "expr": "maxabs(e1, e2, e3, e4, e5)",
+          "decimals": 2
         }
       ],
       "points": [
-        {
-          "applied": "4"
-        },
-        {
-          "applied": "8"
-        },
-        {
-          "applied": "12"
-        },
-        {
-          "applied": "16"
-        },
-        {
-          "applied": "20"
-        }
+        {}
       ],
       "columns": [
         {
-          "label": "Applied Range\n({inUnit})",
-          "show": "{applied}"
+          "label": "Sr.\nNo.",
+          "show": "{n}",
+          "width": "6%"
         },
         {
-          "label": "Actual Range\n{lo} to {hi} {unit|}",
-          "show": "{actual}"
+          "label": "Display Tag Name",
+          "show": "{tag}",
+          "width": "24%"
         },
         {
-          "label": "Measured\n{unit|}",
-          "show": "{measured}"
+          "group": "Measured reading at Applied Range ({inUnit})",
+          "label": "{in1} {inUnit}",
+          "sub": "Actual {act1}",
+          "show": "{m1}",
+          "width": "11%"
         },
         {
-          "label": "Error(%)",
-          "show": "{errPct}"
+          "group": "Measured reading at Applied Range ({inUnit})",
+          "label": "{in2} {inUnit}",
+          "sub": "Actual {act2}",
+          "show": "{m2}",
+          "width": "11%"
+        },
+        {
+          "group": "Measured reading at Applied Range ({inUnit})",
+          "label": "{in3} {inUnit}",
+          "sub": "Actual {act3}",
+          "show": "{m3}",
+          "width": "11%"
+        },
+        {
+          "group": "Measured reading at Applied Range ({inUnit})",
+          "label": "{in4} {inUnit}",
+          "sub": "Actual {act4}",
+          "show": "{m4}",
+          "width": "11%"
+        },
+        {
+          "group": "Measured reading at Applied Range ({inUnit})",
+          "label": "{in5} {inUnit}",
+          "sub": "Actual {act5}",
+          "show": "{m5}",
+          "width": "11%"
+        },
+        {
+          "label": "Max. Error\n(%)",
+          "show": "{maxErr}",
+          "width": "15%"
         }
       ]
     }
