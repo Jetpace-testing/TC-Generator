@@ -112,7 +112,7 @@ function renderForm() {
     optionsCard(),
     serialsCard(),
     ...fieldCards(),
-    ...T.tables.filter((t) => shown(t.showIf, S.fields) && (t.addRows || pointValues(t).some((v) => !v.hidden))).map(pointsCard),
+    ...T.tables.filter((t) => shown(t.showIf, S.fields) && pointValues(t).some((v) => !v.hidden)).map(pointsCard),
     readingsCard(),
   );
 }
@@ -253,8 +253,7 @@ function fieldCards() {
 }
 
 // Batch values of a table: the test points, and per-point values typed once for all
-// units (e.g. the reference reading). Tables with "fixedPoints" keep their rows; "addRows"
-// shows the card just to add and remove rows, when everything in a row is typed per unit.
+// units (e.g. the reference reading). Tables with "fixedPoints" keep their rows.
 function pointsCard(t) {
   const cols = pointValues(t).filter((v) => !v.hidden);
   const rows = S.points[t.key];
@@ -309,7 +308,9 @@ function fillPointsFromRange(t) {
   changed();
 }
 
-// One row per serial number, one column per reading, like a spreadsheet.
+// One row per serial number, one column per reading, like a spreadsheet. A template whose
+// table has "readingsPerRow" gets one line per table row under each serial number instead,
+// laid out like the printed table (e.g. ten displays on one certificate).
 // Enter moves down; pasting a block from Excel fills across and down.
 function readingColumns() {
   const cols = [];
@@ -335,8 +336,12 @@ function readingsCard() {
   if (!cols.length) return null;
   const list = serials();
   const multi = cols.some((c) => c.span > 1);
+  const perRow = cols.every((c) => c.t.readingsPerRow);
+  const perLine = perRow ? cols[0].span : cols.length;
 
-  const head = h('thead', {},
+  const head = perRow ? h('thead', {}, h('tr', {},
+    h('th', {}, 'Serial no.'), h('th', {}, '#'), cols.slice(0, perLine).map((c) => h('th', {}, c.label)),
+  )) : h('thead', {},
     h('tr', {},
       h('th', { rowspan: multi ? 2 : 1 }, 'Serial no.'),
       cols.filter((c) => c.first).map((c) => h('th', { colspan: c.span },
@@ -344,9 +349,7 @@ function readingsCard() {
     multi && h('tr', {}, cols.map((c) => h('th', {}, c.label))),
   );
 
-  const body = h('tbody', {}, list.map((serial, u) => h('tr', {},
-    h('td', { class: 'serial' }, serial),
-    cols.map((c, ci) => h('td', {}, h('input', {
+  const cell = (c, ci, u) => h('td', {}, h('input', {
       inputmode: c.v.text ? 'text' : 'decimal',
       value: S.readings[u]?.[c.t.key]?.[c.r]?.[c.v.key] ?? '',
       'data-u': u,
@@ -358,11 +361,18 @@ function readingsCard() {
       onkeydown: (e) => {
         if (e.key !== 'Enter') return;
         e.preventDefault();
-        focusCell(u + (e.shiftKey ? -1 : 1), ci);
+        focusCell(...cellBelow(u, ci, e.shiftKey ? -1 : 1, perLine, cols.length));
       },
-      onpaste: (e) => pasteBlock(e, u, ci, cols, list.length),
-    }))),
-  )));
+      onpaste: (e) => pasteBlock(e, u, ci, cols, list.length, perLine),
+    }));
+  const body = h('tbody', {}, list.map((serial, u) => {
+    if (!perRow) return h('tr', {}, h('td', { class: 'serial' }, serial), cols.map((c, ci) => cell(c, ci, u)));
+    return Array.from({ length: cols.length / perLine }, (_, line) => h('tr', {},
+      line === 0 && h('td', { class: 'serial', rowspan: cols.length / perLine }, serial),
+      h('td', { class: 'idx' }, String(cols[line * perLine].r + 1)),
+      cols.slice(line * perLine, (line + 1) * perLine).map((c, i) => cell(c, line * perLine + i, u)),
+    ));
+  }).flat());
 
   return h('div', { class: 'card' },
     h('h3', {}, 'Readings'),
@@ -384,6 +394,13 @@ function setReading(u, c, value) {
   S.readings[u][c.t.key][c.r][c.v.key] = value.trim();
 }
 
+// The cell `down` lines below; past a serial number's last line it goes on to the next one.
+function cellBelow(u, ci, down, perLine, count) {
+  const lines = count / perLine;
+  const line = u * lines + Math.floor(ci / perLine) + down;
+  return [Math.floor(line / lines), (((line % lines) + lines) % lines) * perLine + ci % perLine];
+}
+
 function focusCell(u, ci) {
   const el = document.querySelector(`#readings input[data-u="${u}"][data-c="${ci}"]`);
   if (el) {
@@ -392,16 +409,17 @@ function focusCell(u, ci) {
   }
 }
 
-function pasteBlock(e, u0, c0, cols, unitCount) {
+function pasteBlock(e, u0, c0, cols, unitCount, perLine) {
   const text = e.clipboardData.getData('text');
   if (!/[\t\n]/.test(text.trim())) return; // a single value: let the browser paste it
   e.preventDefault();
   const lines = text.replace(/\r/g, '').replace(/\n$/, '').split('\n');
   lines.forEach((line, du) => {
     line.split('\t').forEach((val, dc) => {
-      const u = u0 + du;
-      const ci = c0 + dc;
-      if (u >= unitCount || ci >= cols.length) return;
+      if (c0 % perLine + dc >= perLine) return;
+      const [u, below] = cellBelow(u0, c0, du, perLine, cols.length);
+      const ci = below + dc;
+      if (u >= unitCount) return;
       setReading(u, cols[ci], val);
       const el = document.querySelector(`#readings input[data-u="${u}"][data-c="${ci}"]`);
       if (el) el.value = val.trim();

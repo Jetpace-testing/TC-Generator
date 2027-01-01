@@ -165,8 +165,8 @@ certificate needs a different page design.
   - `columns` say what each printed cell shows, with `{name}` placeholders.
     `{name|____}` prints `____` when the value is blank. `{n}` is the row number, `group`
     puts a shared heading over neighbouring columns and `sub` adds small text under a heading.
-  - `minRows` prints numbered blank rows up to that many, `note` a line under the table, and
-    `addRows` lets the form add rows when everything in a row is typed per serial number.
+  - `readingsPerRow` makes the form ask for the readings one line per table row, like the
+    printed table, instead of one long line per serial number.
 - `blocks` (jetpace layout): the page from top to bottom, using `title`, `heading`,
   `grid`, `table`, `spacer` and `signoff`.
 

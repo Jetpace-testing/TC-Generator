@@ -26,7 +26,6 @@ top:{{ page.top or '20mm' }};bottom:{{ page.bottom or '15mm' }};left:{{ page.lef
       {% for c in row.cells %}{% if not c.skip %}<td rowspan="{{ c.rowspan }}" class="{{ c.align or 'c' }}">{{ c.text | nl2br }}</td>{% endif %}{% endfor %}
     </tr>
     {% endfor %}
-    {% if tb.note %}<tr><td class="note" colspan="{{ tb.columnCount }}">{{ tb.note }}</td></tr>{% endif %}
   </tbody>
 </table>
 {% endmacro %}

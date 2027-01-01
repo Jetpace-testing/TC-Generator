@@ -330,9 +330,8 @@
       "title": "Displays",
       "caption": "Test Result",
       "pointLabel": "No. {n}",
-      "addRows": true,
-      "minRows": 10,
-      "note": "Error (%) = (Measured – Actual) ÷ Span × 100. Max. Error = largest error among the five test points of that display.",
+      "fixedPoints": true,
+      "readingsPerRow": true,
       "values": [
         {
           "key": "tag",
@@ -413,6 +412,15 @@
         }
       ],
       "points": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
         {}
       ],
       "columns": [

@@ -296,7 +296,8 @@ test('digital panel indicator: one row per display, as on the 10-display certifi
   const [one, two] = doc.pages.map((p) => p.tables.displays);
   assert.deepEqual(cellTexts(one)[0], ['1', '', '0', '25', '50', '74.9', '99.9', '-0.10']);
   assert.deepEqual(cellTexts(two)[0], ['1', 'TT-101', '0', '25.1', '49.9', '75.2', '100', '0.20']);
-  // Ten numbered rows, blank where there is no display.
+  // Ten displays to enter and print; a row left empty prints only its number.
+  assert.equal(t.tables[0].points.length, 10);
   assert.equal(one.rows.length, 10);
   assert.deepEqual(cellTexts(one)[9], ['10', '', '', '', '', '', '', '']);
   assert.equal(one.headerRows[0][2].label, 'Measured reading at Applied Range (mA)');
@@ -308,7 +309,7 @@ test('digital panel indicator: one row per display, as on the 10-display certifi
   assert.deepEqual(other.pages[0].tables.displays.headerRows[1].map((h) => `${h.label}/${h.sub}`), ['0 V/Actual -50', '2.5 V/Actual 0', '5 V/Actual 50', '7.5 V/Actual 100', '10 V/Actual 150']);
 
   // Second display, one reading beyond ± 0.25 % FS: that reading alone is flagged.
-  const at = (...rows) => buildDocument(t, { ...inp, points: { displays: [{}, {}] }, readings: [{ displays: rows }] });
+  const at = (...rows) => buildDocument(t, { ...inp, readings: [{ displays: rows }] });
   const bad = at(row('A', '0', '25', '50', '75', '100'), row('B', '0', '25', '49.7', '75.25', '100'));
   assert.equal(bad.warnings.length, 1);
   assert.match(bad.warnings[0].message, /iJD270101.*No\. 2.*12 mA.*-0\.30 is outside ± 0\.25/);
@@ -322,7 +323,9 @@ test('digital panel indicator: one row per display, as on the 10-display certifi
   assert.equal(range.find((c) => c?.label === 'Range').value, '0-100');
   // Customer name is optional on this certificate.
   assert.deepEqual(validate(t, { ...inp, fields: { ...inp.fields, customer: '' } }), []);
-  assert.doesNotMatch((await renderCertificate(t, inp)).html, /<table class="uuc"/);
+  const { html } = await renderCertificate(t, inp);
+  assert.doesNotMatch(html, /<table class="uuc"/);
+  assert.doesNotMatch(html, /Error \(%\) =/);
 });
 
 test('DP permissible error is a fixed ± 1 Pa on every DP certificate', async () => {
